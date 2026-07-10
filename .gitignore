@@ -1,0 +1,17 @@
+# Java / Android Studio crash dumps
+*.hprof
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local machine config
+local.properties
+
+# Android Studio generated files
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db

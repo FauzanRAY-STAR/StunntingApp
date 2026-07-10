@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/inputChildFragment">
+
+    <fragment
+        android:id="@+id/inputChildFragment"
+        android:name="com.stunting.app.ui.input.InputChildFragment"
+        android:label="Input Data Anak"
+        tools:layout="@layout/fragment_input_child">
+        <action
+            android:id="@+id/action_inputChildFragment_to_cameraFragment"
+            app:destination="@id/cameraFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cameraFragment"
+        android:name="com.stunting.app.ui.camera.CameraFragment"
+        android:label="Kamera Pengukuran"
+        tools:layout="@layout/fragment_camera">
+        <action
+            android:id="@+id/action_cameraFragment_to_resultFragment"
+            app:destination="@id/resultFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.stunting.app.ui.result.ResultFragment"
+        android:label="Hasil Skrining"
+        tools:layout="@layout/fragment_result">
+        <argument android:name="heightCm"   app:argType="float"   android:defaultValue="0" />
+        <argument android:name="zScore"     app:argType="float"   android:defaultValue="0" />
+        <argument android:name="statusName" app:argType="string"  android:defaultValue="NORMAL" />
+        <argument android:name="childName"  app:argType="string"  android:defaultValue="" />
+        <argument android:name="ageMonths"  app:argType="integer" android:defaultValue="0" />
+    </fragment>
+
+</navigation>

@@ -1,0 +1,506 @@
+
+
+--- PAGE 1 ---
+Clinical Nutrition ESPEN 73 (2026) 103105
+Contents lists available at ScienceDirect
+Clinical Nutrition ESPEN
+journal homepage: http://www.clinicalnutritionespen.com
+Narrative Review
+Using mobile applications for body composition analysis: A technical
+review of an artificial intelligence-based tool
+Technical review of a body composition assessment mobile app
+Taiara S. Poltronieria,b, Bruna R. da Silvaa, Jonathan Bennettc, Steven B. Heymsfieldd,
+John A. Shepherdc, Carla M. Pradoa,*
+aDepartment of Agricultural, Food & Nutritional Science, University of Alberta, Edmonton, Alberta, Canada
+bPostgraduate Program in Medical Sciences, Endocrinology, Faculty of Medicine, Federal University of Rio Grande do Sul, Porto Alegre, Rio Grande do Sul,
+Brazil
+cDepartment of Epidemiology, University of Hawaiʻi Cancer Center, Honolulu, Hawaii, United States
+dPennington Biomedical Research Center, Baton Rouge, Los Angeles, United States
+a r t i c l e i n f o s u m m a r y
+Article history: Background: Advances in health technology have enabled body composition assessments using
+Received 28 January 2026 smartphone photos, offering an accessible, cost-efficient, and portable alternative that can also be used
+Accepted 27 February 2026 by non-experts. However, it is essential to provide clarity on their technical development and estimation
+process for clinicians, researchers, and users.
+Keywords: Aim: Here, we aimed to provide a technical description and guidance on the use and interpretation of a
+Body composition selected artificial intelligence (AI)-based app for body composition estimation.
+Mobile applications
+Methods: We selected one app as a representative for in-depth technical analysis, based on a non-
+Artificial intelligence
+systematic review of scientific databases, developer websites, search engines, and digital market-
+Imaging
+Three-dimensional places, to generate insights relevant to similar tools.
+Mobile Results: MeThreeSixty® app was selected due to its availability and validation for several body
+App composition measures (body fat, fat mass, fat-free mass, and appendicular lean mass). The app in-
+tegrates advanced technologies, such as three-dimensional (3D) imaging and AI, which improves its
+accuracy with potential for refinement. It also features a self-assessment function to enhance user
+accessibility. Early findings indicate the app provides reliable group-level results for body circumference
+and composition estimations, with refinements needed for individual assessments.
+Conclusion: MeThreeSixty app used 3D imaging and AI with acceptable group-level accuracy for esti-
+mating body circumference and composition, but limited precision at the individual level requires
+cautious interpretation. Further prospective validation and model refinement are needed, especially in
+diverse populations, and using longitudinal datasets before supporting personalized nutrition and
+broader health platform integration.
+© 2026 The Author(s). Published by Elsevier Ltd on behalf of European Society for Clinical Nutrition and
+Metabolism. This is an open access article under the CC BY license (http://creativecommons.org/
+licenses/by/4.0/).
+1. Introduction
+Abbreviations: AI, Artificial intelligence; ALM, Appendicular lean mass; APP, Assessing body composition in clinical practice can be complex
+Mobile application; BF, Body fat; DXA, Dual-energy X-ray absorptiometry; FFM,
+due to limitations of available techniques [1]. Nevertheless, the
+Fat-free mass; FM, Fat mass; ML, Machine learning; NIH, National Institute of
+literature consistently highlights the importance of its compo-
+Health; RMSE, Root-mean-square error; WC, Waist circumference; 2D, Two-
+dimensional; 3D, Three-dimensional; 3DO, Three-dimensional optical body scan- nents, such as fat mass and fat-free mass, as critical nutritional and
+ner; 4C, Four-compartment. health indicators [2,3]. This underscores the need to integrate
+* Corresponding author. Department of Agricultural, Food and Nutritional Sci- body composition analysis into routine practice.
+ence, Division of Human Nutrition, University of Alberta, 4–002 Li Ka Shing Centre
+Recent advances in health technology have enabled the
+for Health Research Innovation (Office 2-021E), Edmonton, Alberta T6G 2E1,
+Canada. development of mobile apps to estimate body composition
+E-mail address: carla.prado@ualberta.ca(C.M. Prado).
+https://doi.org/10.1016/j.clnesp.2026.103105
+2405-4577/© 2026 The Author(s). Published by Elsevier Ltd on behalf of European Society for Clinical Nutrition and Metabolism. This is an open access article under the CC
+BY license (http://creativecommons.org/licenses/by/4.0/).
+
+--- PAGE 2 ---
+T.S. Poltronieri, B.R. da Silva, J. Bennett et al. Clinical Nutrition ESPEN 73 (2026) 103105
+through whole-body pictures taken using smartphones [4–8]. This processing methods. Given these common principles yet distinct
+process leverages digital anthropometry, often powered by three- implementations, the findings derived from MeThreeSixty can be
+dimensional (3D) and artificial intelligence (AI) techniques [7,9]. conceptually extrapolated to similar AI- and 3D-based tools,
+Such innovations make it possible to estimate key body compo- particularly regarding technical workflows, data dependency, and
+sition metrics in a practical, affordable, and scalable way. potential sources of error or bias. Nonetheless, multiple nuances
+Given the growing interest in mobile solutions for body across different technologies and their use of AI exist. Therefore,
+composition assessment, a clearer understanding of their under- quantitative performance metrics should not be generalized
+lying development and estimation methods is needed. Clarifying without independent validation of each system in diverse pop-
+these technical aspects is important for clinicians, researchers, and ulations and imaging conditions. These performance metrics will
+users to ensure proper application and accurate interpretation of be essential to guiding decisions on the suitability of these tech-
+the resulting data. nologies for specific care or research settings.
+This technical review aims to provide a comprehensive
+description and guidance on the use and interpretation of a
+3. Results
+selected AI-based app for body composition estimation. This
+analysis focuses on a single app and, to the best of our knowledge,
+Table 1 shows a checklist containing MeThreeSixty scan in-
+is the first to provide a detailed examination of its development
+structions. Before beginning the scanning process, users are
+process, underlying technologies, methods for generating body
+prompted by the app to wear appropriate attire and follow in-
+circumferences and composition metrics, and early findings.
+structions regarding the scanning environment, including infor-
+Additionally, we provide a checklist with the app's scanning in-
+mation about reflective surfaces such as glass windows or mirrors,
+structions for practical use.
+furniture, and lighting. Following the app-guided scanning pro-
+cess, users take self-captured images of their body using the front-
+2. Methods
+facing camera. The 2D whole-body images (front and side) are
+used to create a 3D virtual model of the body, which provides users
+We searched for apps using a non-systematic literature review
+with detailed information about their body shape, anthropometric
+approach. Articles published from April 2023 to December 2024
+dimensions (body surface area, and circumferences of the chest,
+were included, based on searches using the following terms (and
+stomach, waist, hip, biceps, forearms, thighs, and calves), and body
+their variants): mobile apps, image processing, computer-assisted
+composition data (BF%, FFM [reported in the app as “lean body
+imaging, 3D digital anthropometry, AI, body composition, body fat
+mass”]) (as shown in Fig. 1[7,11,12]). One aspect for improvement
+(BF), fat mass (FM), fat-free mass (FFM), muscle mass, and com-
+is that the app lacks cut points or reference ranges for interpre-
+binations thereof. We explored scientific databases (PubMed and
+tation of normal or abnormal or “at-risk” body composition asso-
+Embase), companies' and developers' websites, online search en-
+ciated with disease risk.
+gines (i.e., Google), and digital marketplaces (Google Play Store and
+MeThreeSixty standard (free) account allows scans for a single
+Apple Store). To obtain complete technical details on apps func-
+user only and provides access to the 5 most recent scans. An
+tionality, we contacted the respective companies or responsible
+expanded list of measurements can be accessed through Size
+researchers via email. For this paper, one app was expert-selected
+Stream data web portal. For professional use, an entry-level sub-
+for comprehensive description.
+scription to the app enables scan sharing with health professionals
+MeThreeSixty® was selected for detailed analysis based on its
+via a secure web portal. After setting up a portal account, Size
+methodological robustness and technological distinctiveness. It
+Stream provides a custom link for subjects to download the app
+represents one of the most scientifically grounded and techno-
+and connect their scans to the portal, centralizing secure access to
+logically advanced tools currently available for mobile body
+composition assessment. Several technical considerations influ-
+enced our decision, including the app's validation for a complete Table 1
+range of body composition measurements, including body fat Checklist of the app scan instructions.
+percentage (BF%), FM, FFM, and appendicular lean mass (ALM) Instructions for app scan, please check after completing each step. ✓
+[7,9,10]. Its integration of advanced 3D and AI technologies further 1. Check 'user's clothes are skin-tight (not loosen or compressing the
+enhances its accuracy and precision. Additionally, the app is body), in a solid color different from the background. It cannot have
+patterns or stripes;
+available on both Apple Store (iOS) and Google Play Store (Android)
+2. Check if the user is not wearing accessories or shoes;
+at no cost for a single user, making it widely accessible. The app is
+3. Ask user to tight their hair, if long (back should be free);
+built on data from a previously available commercial 3D standing 4. Be sure that there is a plain wall as background;
+unit platform, utilizing visual data captured from standing models 5. Use a blank wall in an area about 1.5 m by 2.5 m. Clear the space of any
+to convert two-dimensional (2D) images into 3D representations furniture or others objects;
+6. Remove any mirror. Close curtains, if any, and turn on the lights;
+for body composition estimation. Uniquely, it also features a self-
+7. Insert user's data on the app (weight, height, date of birth and sex);
+assessment capability, allowing users to evaluate their body 8. Put the mobile on the stand standard position (at knee to waist height);
+composition using their mobile device's front-facing camera. lean the device against an object until the levels are green;
+Though the candidate app selected continues to undergo 9. Explain to the user the test and the position; keep one step from the
+back wall;
+refinement and external validation, documentation of the perfor-
+10. Ask user to stand straight and mark the position on the floor if
+mance of this system serves as a benchmark for these applications
+necessary;
+as candidate tools for research or clinical use. The findings pre- 11. Request that the user take deep breath in and out before each scan;
+sented here are a representative example for in-depth technical 12. Check user's position:
+analysis, where the information presented aims to generate in- - Front picture: Body straight, arms at the same body's line;
+- Side picture: Body straight, arms by the side and feet together, looking
+sights applicable when evaluating similar tools. Importantly, we
+straight ahead and not to the mobile;
+evaluate the app's current performance and contextualize its val- 13. Run the test twice: wait until the app finalizes the 3D virtual body
+idity, without endorsing its clinical use. upload before starting next evaluation;
+Existing mobile apps share core computational principles but - If there are more than 1 cm of discrepancies in waist circumference, run a
+third time.
+differ in aspects such as algorithmic architecture and image-
+2
+
+--- PAGE 3 ---
+T.S. Poltronieri, B.R. da Silva, J. Bennett et al. Clinical Nutrition ESPEN 73 (2026) 103105
+Fig. 1. MeThreeSixty®functionality overview. User's orientations and app workflow from scan initiation to body composition results. AI: artificial intelligence, BC: body
+composition, 2D: two dimensional, 3D: three dimensional.
+all scan data and enabling health professional monitoring. Data 3.1. Artificial intelligence: machine learning
+sharing is not allowed under a standard (free) account, and access
+to extended features requires a paid submission. Machine Learning (ML) was used during the app's development
+The app is restricted to individuals aged 18 years and older. to capture detailed body composition information, thereby
+However, verification methods beyond self-reported age are not enhancing the accuracy of the system's predictions. ML is a key
+specified [12]. The app explicitly requires user consent to its terms aspect of AI that allows systems to recognize patterns and make
+of service and privacy policy. Personal information collected in- data-driven decisions for complex tasks [14–16]. In ML, data is
+cludes name, phone number, email, sex, age, date of birth, height, used to train algorithms, recognize patterns and make decisions
+weight, and body scan data. The latter is derived from photos taken based on the insights gained from this process [17,18].
+by the app, which are not stored by the app system but may remain Artificial intelligence/ML techniques were used to train, test,
+locally on the user's smartphone, as indicated by the developer and validate MeThreeSixty's ability to accurately detect body sil-
+[12]. This data is collected to enable app functionality and may also houettes from 2D images and generate corresponding 3D virtual
+be used for software improvements and to develop new services. models. During each body scan, the app applies this trained model
+According to the app's privacy policy, users can access, correct, or to identify the user's body silhouette and generate a corresponding
+delete personal information and withdraw consent relating to 3D virtual representation. This advanced use of AI/ML ensures
+such data. Personal data may be shared with service providers as accurate body silhouette recognition, which is critical for pro-
+needed to support the app, and with third parties offering addi- ducing accurate 3D representations and, ultimately, reliable body
+tional services only with user consent. Data may also be disclosed composition estimates.
+for legal, security, or business acquisition purposes, but is not sold The training process involved presenting the system with
+without permission [12]. Furthermore, potential clinical use would datasets of 2D body silhouettes and their corresponding 3D
+require compliance with health data protection and medical in- virtual bodies, obtained using commercially available 3DO body
+formation regulations in the jurisdiction of use, such as the U.S. scanners [19]. During the testing phase, the system's perfor-
+Health Insurance Portability and Accountability Act (HIPAA). This mance was evaluated using new 2D photos to assess its accuracy
+would include strict safeguards for personally identifiable infor- in generating correct 3D bodies and ensure reliable results.
+mation, appropriate data de-identification procedures, and mea- Furthermore, a validation set was used to fine-tune the model
+sures to prevent unauthorized developer access to clinical data and optimize the system settings. Datasets used throughout
+[13]. different phases of the app development were obtained from the
+To generate results, the app employs 2 technologies to analyze Department of Kinesiology and Sport Management at Texas Tech
+standard photos taken with a mobile device to provide body University under the supervision of Dr. Grant Tinsley; Penning-
+composition measurements: AI and 3D optical (3DO) body scan- ton Biomedical Research Center at Louisiana State University
+ner, as depicted in Fig. 2. In the following section, we explore these under the supervision of Steven B. Heymsfield (SBH); and data
+technologies and examine how they contribute to the app's ability collected at the University of California San Francisco and at the
+to deliver body composition results. University of Hawaii Cancer Center both under the supervision of
+3
+
+--- PAGE 4 ---
+T.S. Poltronieri, B.R. da Silva, J. Bennett et al. Clinical Nutrition ESPEN 73 (2026) 103105
+Fig. 2. Application of AI (through ML techniques) by MeThreeSixty®: 1) development of predictive equations to estimate body composition and 2) system training using 3D
+scanner data. 3) App's creation process of a new 3D virtual body by identifying the user's body silhouette at each scan. AI: artificial intelligence, BC: body composition, ML:
+machine learning, 2D: two dimensional, 3D: three dimensional.
+John A. Shepherd (JAS); as well as Cyberware Inc. and Human The 3DO body scanner utilizes Studio® software to apply a
+Solutions Inc. companies. virtual anthropometric tape to measure the external dimensions of
+Proper use of machine learning techniques requires indepen- over 200 body-relevant areas (including the head, chin, neck,
+dent training, test, and validation datasets, supported by adequate shoulder, collar, bust, back, arm, elbow, wrist, hand, stomach,
+sample sizes. This is necessary to reduce risk of overfitting and for abdomen, waist, hip, thigh, knee, leg, ankle, and foot [Supple-
+quantifying the predictive performance in an independent sample. mentary List 1]) on the 3D virtual body [12,22,24]. Additionally,
+Access to the National Institute of Health (NIH)-funded datasets the same software analyzes nearly 200 anatomical landmarks
+provided by SBH and JAS enables use of publicly available datasets throughout the entire 3D virtual body (Supplementary List 2).
+aligned to NIH recruitment priorities, without any involvement of This comprehensive analysis includes various anthropometric
+these investigators in the company's technical development or measurements, such as circumferences, surface and volume of
+analytical processes. While the datasets utilized included stratified areas, tape measurement (concave areas), point-to-point distance,
+recruitments based on sex, age, BMI, and race/ethnicity, additional and height, as shown in Fig. 4. This technology enables rapid
+performance metrics derived on other populations will inform the calculation of anthropometric measurements within seconds,
+model performance further across diverse demographic and eliminating the time-consuming nature of manual methods [24].
+geographic populations. Both the 3DO body scanner and the app-generated 3D virtual
+bodies rely on the same anthropometric body dimensions. The app
+3.2. Three-dimensional optical body scanner is trained to utilize AI to match the 3D virtual body measurements
+generated by the 3DO using Studio. It then applies these mea-
+As mentioned previously, the AI system applied by this app was surements to the same predictive equations used by the 3DO body
+trained using large datasets comprising high-quality 3D images scanner to generate body composition data [7,12,20].
+generated by 3DO body scanners. The 3DO body scanner (SS20,
+Size Stream LLC, NC, USA; Fig. 3) is a validated non-portable 3.2.1. Predictive equations
+equipment designed for measuring body anthropometry and After creating the 3D virtual body and analyzing its anthropo-
+body composition. It creates a 3D representation of the entire body metric measurements, the app applies ML-based predictive
+surface using noninvasive optical methods such as infrared sen- equations to estimate body composition [20]. These equations are
+sors and cameras [20–22]. During the scanning process using this used to estimate the following:
+equipment, the individual stands at its center for 6 s. In this period,
+20 sensors emit harmless infrared light onto the person, whereas 3.2.2. Body fat percentage
+cameras capture the distortions in the light caused by the body's Predictive equations used to estimate BF% were developed by
+shape. These distortions are then processed to calculate an in- comparing 3DO body scanner images with the simplified four-
+dividual's body size and shape, resulting in 3D virtual body crea- compartment (4C) model data and validated using dual-energy
+tion [21–23]. X-ray absorptiometry (DXA) datasets. The simplified 4C model
+4
+
+--- PAGE 5 ---
+T.S. Poltronieri, B.R. da Silva, J. Bennett et al. Clinical Nutrition ESPEN 73 (2026) 103105
+Fig. 3. Evolution concept of 3D optical body scanners into mobile applications. 3D: three-dimensional.
+Fig. 4. Virtual anthropometric measurements replicated by the app through AI and data used to body composition analysis. AI: artificial intelligence; BC: body composition, 3D:
+three-dimensional; 3D: three-dimensional optical body scanner.
+assesses body composition using air displacement plethysmog- identifying the anthropometric measurements that better pre-
+raphy, bioimpedance spectroscopy, DXA, and a body weight scale dicted BF%, ML was employed to create 2 distinct equations based
+[20,25]. Equations were developed using the datasets mentioned on the lower abdomen circumference measurement, using
+previously and three different ML techniques. The first was the 103.5 cm as a cut-off value. These equations were formulated
+identification of anthropometric factors from the 3D virtual body utilizing circumferences measured in centimeters (cm), with the
+scans that better predicted high and low BF% based on the exception of the body surface area, which is expressed in square
+simplified 4C model results of 179 healthy North American in- centimeters (cm2) [20]: Equation 1 is used if the individual pre-
+dividuals. The ML technique revealed that the lower abdominal sents lower abdomen circumference <103.5 cm and Equation 2 is
+circumference was the most significant anthropometric factor, used if the individual presents lower abdomen circumference
+followed by sex to predict BF%. Consequently, an appendage-to- >103.5 cm (Table 2). Threshold-based equations in the app, such as
+trunk circumference index (ATI) formula was developed (Table 2) switching formulas based on abdominal circumference, can in-
+and included in the predictive equation for estimating BF% and crease individual-level variability, especially near clinical cut-offs
+enhancing its accuracy [20]. or when inputs are imprecise, which reinforces the need for pro-
+The second ML technique involved the development of BF% fessional interpretation and contextual clinical judgment. This
+equations separated according to abdomen circumference. After pattern is similar to other rule-based methods, including
+5
+
+--- PAGE 6 ---
+T.S. Poltronieri, B.R. da Silva, J. Bennett et al. Clinical Nutrition ESPEN 73 (2026) 103105
+Table 2 sourced from the Pennington Biomedical Research Center at Lou-
+Formulas used in the application to determine anthropometric parameters. isiana State University and the University of Hawaii Cancer Center
+ATI (cm) =Upper arm (RIGHT) +Upper arm (LEFT) +Calf (RIGTH) +Calf as part of the “Shape Up! Adults” study [7]. It is important to note
+(LEFT) +Thigh (RIGHT) +Thigh (LEFT)/Maximal circumference superior to the that the equation is not yet integrated into the app's functionality,
+waist and inferior to the chest. and is therefore not currently available to users. Furthermore, it
+Equation 1: 3DO BF% =48.837–7.2745 *(sex: male =1/female =0) +0.46929
+includes specific anthropometric measurements that are not
+*(right thigh) – 17.387 *(ATI).
+Equation 2: 3DO BF% =(cid:0) 1.1789 – 3.5143 *(sex: male =1/ accessible with the app's free subscription. However, if and when
+female =0) +0.53795 *(lower abdomen circumference) – 0.001076 *(body this feature is integrated, it may still serve as a valuable tool for
+surface area). monitoring lean mass, even though it would not align with current
+Visceral adipose tissue (grams) =(cid:0) 3257.4 +33.443 *calf circumference right – lean soft tissue cut-points for sarcopenia due to the inclusion of
+0.13804 *leg volume left +43.362 *waist at 50 %.
+bone mass in lean mass (FFM =Lean mass).
+Lean mass arms (grams) =(cid:0) 8184.8 +(1 for male, 0 for female)
+*1766.8 +68.447 *shoulder circumference +3.2398 *surface area arm left;
+Lean mass legs (grams) =-12277 – 291.05 *abdomen circumference tape 3.2.3. Early findings for group and individual agreement
+measure front right +1.2154 *arm volume left +1.6435 *surface area total. Four articles examined the performance and accuracy of the
+ATI: Appendage-to-trunk circumference index, BF%: Body fat percentage; 3DO:
+MeThreeSixty app [7,9,11,21], with an additional study identified
+Three-dimensional optical body scanner
+through a manual search [20]. These studies compared body cir-
+cumferences measured by the app with traditional tape mea-
+surements in healthy individuals. Findings demonstrated good
+bioimpedance analysis and anthropometric equations [26–28]. accuracy at the group level (R2 = 0.72–0.93 [root-mean-square
+Emerging nonlinear, data-driven models may reduce these sources error (RMSE) = 2.5–6.1 cm] [21] and R2 = 0.84–0.92
+of error, but future developments should ensure training and [RMSE = 5.1–6.5 cm] [11]). The results also indicated consistent
+validation in diverse populations to improve generalizability and measurements when repeated, supporting the app's reliability
+minimize bias [29]. Finally, following the development of body [11,21]. However, RMSE values reported by Smith et al. ranged
+composition predictive equations, ML was used to cross-validate from 2.5 cm for arm circumferences to 6.1 cm for arm and waist
+them using a new dataset of healthy individuals (n = 158) ob- circumferences (WC), indicating that the app's predictions were
+tained from DXA [20]. less accurate compared to manual tape measurements [21]. This
+The app's estimates for FM and FFM were derived using the level of error may be clinically significant. A 5 % difference in WC
+same development process as the BF% predictive equations has been suggested as meaningful in clinical settings, and given
+[12,20]. Although the app currently labels this estimate as “lean average WC measurements (80 cm for females, 100 cm for males),
+body mass”, it actually includes bone mass and therefore does not a 5 % variation could range from 4 to 5 cm [30]. RMSE values
+correspond to lean soft tissue. In line with current body compo- observed in this study suggest that the app's predictions could lead
+sition terminology [10], the estimate represents FFM, that is, all to clinically relevant inaccuracies, potentially affecting clinical
+non-fat components of the body. The use of precise terminology, decisions [30].
+specifically “FFM” is discussed in detail elsewhere and reflects the Other discrepancies were also observed, Graybeal et al. found
+field's evolving consensus on accurate and standardized defini- an underestimation of WC, particularly among females (mean
+tions; notably, FFM is now considered synonymous with lean mass difference: (cid:0) 3.7 cm for females vs. (cid:0) 0.3 cm for males), Black/
+[10]. African-American individuals (mean difference: (cid:0) 3.5 cm for
+Regarding visceral adipose tissue, equations were derived Black/African-American vs. (cid:0) 1.8 cm White participants), and cases
+through regression analysis using data from the company's orig- involving higher average WC (data not shown by the paper) [11].
+inal cohort of 179 participants, resulting in a formula (Table 2). Conversely, hip circumference measurements were overestimated
+Equations to estimate ALM using the app were also developed [12]. in both males and females (3.5 cm and 3.9 cm, respectively). Sig-
+The term ALM refers to the lean mass in all 4 limbs, including all nificant proportional biases ((cid:0) 0.22) were identified in the WC
+nonfat components, such as bone mineral. As mentioned above, estimates, which were similar between sexes [11]. Smith et al.
+while lean mass is synonym for FFM, it is not an alternative to reported differences ranging from 1.6 ±1.9 cm to 4.8 ±3.8 cm for
+DXA-measured lean soft tissue [10]. Therefore, when considering right arm circumference and WC, respectively. While the app
+cut-points for clinical or research use, one should avoid applying demonstrated a high correlation with tape measurements
+whole-body or appendicular skeletal muscle or lean soft tissue (R2 =0.72–0.93), it exhibited a small but significant bias for the hip
+thresholds, derived from soft tissue only, and instead use cut- (R2 =0.160, p < 0.01) and left arm (R2 =0.130, p < 0.01) circum-
+points that include bone mass, consistent with FFM-based esti- ferences. Sex differences were not explored [21].
+mates [10]. These predictive equations for ALM were also gener- Regarding body composition results at the group level, studies
+ated by regression analysis using the same participant cohort comparing the app's measurement against gold-standard tech-
+(n = 179). Notably, visceral adipose tissue and ALM outputs are niques such as DXA and the simplified 4C model demonstrated
+available only at Size Stream's subscription-based electronic data good accuracy in healthy individuals. For ALM, results were
+portal [12]. R2 = 0.95 (RMSE = 1.50 kg) in males and R2 = 0.79
+A previous study used the app to develop and validate an (RMSE =1.78 kg) in females [7]. For BF%, accuracy was R2 =0.81
+equation for predicting ALM [7]. The process involved three phases (r = 0.90, RMSE = 4.4 %) for males and R2 = 0.53 (r = 0.73,
+of ML, and was based on data obtained from a 3DO body scanner RMSE =5.5 %) for females [9]. Lastly, FM measurements showed
+and DXA measurements of 322 healthy adults [7]. During the R2 =0.95 (r =0.97, RMSE =3.9 kg) in males and R2 =0.85 (r =0.92,
+training phase, ML identified the most critical body measurements RMSE =3.9 kg) in females, and FFM showed R2 =0.89 (r =0.94,
+for predicting ALM, and to develop a predictive equation. The RMSE =3.9 kg) in males and R2 =0.72 (r =0.85, RMSE =3.9 kg) in
+testing phase assessed the accuracy of the equation in predicting females [9]. However, the app tended to underestimate BF% in
+ALM using a holdout sample of 65 participants, while cross- individuals with higher BF, although the specific level of adiposity
+validation was performed on a second independent sample of 53 at which this occurs is not clearly defined [9].
+participants, comparing the app's prediction to DXA results. These discrepancies may be partially explained by factors
+Datasets used to develop the ALM predictive equation were related to sex and ethnicity. Females generally present higher total
+6
+
+--- PAGE 7 ---
+T.S. Poltronieri, B.R. da Silva, J. Bennett et al. Clinical Nutrition ESPEN 73 (2026) 103105
+Fig. 5. MeThreeSixty® infographic. Key highlights of the body composition self-assessment mobile app.
+BF, predominantly in the gluteofemoral region, whereas males performance declines. Therefore, the app's clinical applicability
+accumulate more visceral fat. These sex-related patterns, reflect- remains to be determined.
+ing distinct adipocyte dynamics and body shapes, can affect the User positioning issues during image capture can potentially
+accuracy of surface-based estimations [7,31]. Ethnicity also plays a underestimate disease risk indicators. For example, the hip-width
+role in fat distribution as discussed elsewhere [32]. Such differ- leg position required by some apps may increase hip circumfer-
+ences highlight the need for model validation across diverse ence, reducing waist-to-hip ratio. Similarly, arm posture may in-
+populations to ensure broad applicability and external validity. fluence WC by reducing it through waist stretching or by
+While at the group level the app may yield acceptable results, it shadowing the torso, as mobile camera images are highly sensitive
+may be less accurate at the individual level. Individual agreement to lighting, shading, and depth perception [38]. Smartphone-based
+refers to the accuracy of app measurements when comparing body assessments are also subject to device-dependent variability, as
+circumferences or composition data from individual subjects camera systems differ in optical design, lens configuration, image
+against a reference method (e.g., tape or DXA), which is crucial sensor size, and processing pipelines, all of which can affect image
+from a clinical perspective [33]. In this context, the app's limits of quality [38] and, consequently, the accuracy of body contour
+agreement for WC ranged from ±9.6 cm to ±12.9 cm, with smaller detection and measurement. Algorithms refinements could help
+ranges in males, while hip circumference ranged from ±6.5 cm to mitigate these errors and improve prediction accuracy [14–16]. A
+±7.2 cm, with smaller ranges in females [11,33]. Both anthro- notable example is the development of AI models for automatic
+pometry and 3DO measures of body shape have been linked to speech recognition, in which the error rate of some models is
+metabolic health risk [34–36]. Errors in anthropometric accuracy below 4 % [39,40]. Moreover, app-based measurements are faster
+via these accessible techniques could cause misclassification of and easier to perform and help avoid common manual errors, such
+WC or waist-to-hip values, affecting accurate interpretation of as tissue constriction and misalignment, that affect WC and hip
+clinical risk\ [37]. circumference accuracy [41].
+At the individual level, these errors may be clinically significant Limits of agreement observed when comparing body compo-
+and warrant cautious interpretation, particularly among in- sition data from this app with DXA data were also large. Harty et al.
+dividuals with higher levels of BF or FFM, which can compromise found ±8.86 % variation in BF% when applying the app predictive
+the accuracy of surface-based estimations [7]. To date, no specific equations [20]. McCarthy et al. reported errors of 11 % (±3.54 kg)
+cut-off points have been defined beyond which model and 16 % (±2.91 kg) for ALM in females and males, respectively [7].
+7
+
+--- PAGE 8 ---
+T.S. Poltronieri, B.R. da Silva, J. Bennett et al. Clinical Nutrition ESPEN 73 (2026) 103105
+Graybeal et al. compared the app with the 4C model and observed Appendix A. Supplementary data
+significant variations in BF% ((cid:0) 10.3 %–10.8 % for females
+and (cid:0) 8.6 %–9.3 % for males), as well as FM and FFM ((cid:0) 7.3 kg–7.6 kg Supplementary data to this article can be found online at
+for females and (cid:0) 7.6 kg–8.3 kg for males, respectively) [9]. https://doi.org/10.1016/j.clnesp.2026.103105.
+4. Conclusion
+References
+MeThreeSixty was used as a representative app to generate
+insights applicable to similar tools. It relies on advanced 3D im- [1] Lee DH, Giovannucci EL. Body composition and mortality in the general
+population: a review of epidemiologic studies. Exp Biol Med 2018;243:1275.
+aging and AI to estimate body circumferences and body compo- https://doi.org/10.1177/1535370218818161.
+sition. While the app provides reasonably reliable results at the [2] Holmes CJ, Racette SB. The utility of body composition assessment in nutri-
+group level, further refinements are needed to improve accuracy at tion and clinical practice: an overview of current methodology. Nutrients
+2021;13. https://doi.org/10.3390/NU13082493.
+the individual level. The rapid advancements in 3DO and AI
+[3] Prado CM, Purcell SA, Alish C, Pereira SL, Deutz NE, Heyland DK, et al. Im-
+technologies in recent years suggest considerable potential for plications of low muscle mass across the continuum of care: a narrative re-
+further development and improved performance of such applica- view. Ann Med 2018;50:675–93. https://doi.org/10.1080/07853890.2018.
+1511918.
+tions (Fig. 5).
+[4] Farina GL, Spataro F, de Lorenzo A, Lukaski H. A smartphone application for
+Prospective analyses are essential to validate the app's ability to personal assessments of body composition and phenotyping. Sensors
+monitor longitudinal changes in body composition. Further 2016;16. https://doi.org/10.3390/S16122163.
+[5] Affuso O, Pradhan L, Zhang C, Gao S, Wiener HW, Gower B, et al. A method for
+research should prioritize external validation in heterogeneous
+measuring human body composition using digital images. PLoS One 2018;13.
+cohorts, encompassing different ethnicities, age groups, and clin- https://doi.org/10.1371/JOURNAL.PONE.0206430.
+ical contexts, to evaluate model transportability, calibration, and [6] Fedewa MV, Sullivan K, Hornikel B, Holmes CJ, Metoyer CJ, Esco MR. Accuracy
+of a mobile 2d imaging system for body volume and subsequent composition
+overall generalizability across varied settings. Also, modeling
+estimates in a three-compartment model. Med Sci Sports Exerc 2021;53:
+development should emphasize training and validation across 1003–9. https://doi.org/10.1249/MSS.0000000000002550.
+diverse body phenotypes, age groups, and ethnic backgrounds, as [7] McCarthy C, Tinsley GM, Yang S, Irving BA, Wong MC, Bennett JP, et al.
+algorithm performance can vary depending on the population Smartphone prediction of skeletal muscle mass: model development and
+validation in adults. Am J Clin Nutr 2023;117. https://doi.org/10.1016/
+used for model calibration. In the future, this and similar apps have J.AJCNUT.2023.02.003.
+the potential to provide personalized assessment and monitoring, [8] Tian IY, Ng BK, Wong MC, Kennedy S, Hwaung P, Kelly N, et al. Predicting 3D
+and to be integrated into comprehensive health platforms, further body shape and body composition from conventional 2D photography. Med
+Phys 2020;47:6232–45. https://doi.org/10.1002/MP.14492.
+enhancing their utility.
+[9] Graybeal AJ, Brandner CF, Tinsley GM. Validity and reliability of a mobile
+digital imaging analysis trained by a four-compartment model. J Hum Nutr
+Authors contributions Diet 2023;36. https://doi.org/10.1111/JHN.13113.
+[10] Heymsfield SB, Brown J, Ramirez S, Prado CM, Tinsley GM, Gonzalez MC. Are
+lean body mass and fat-free mass the same or different body components? A
+TSP: Conceptualization, methodology, data curation; writing - critical perspective. Adv Nutr 2024;15:100335. https://doi.org/10.1016/
+original draft preparation, investigation; BRS: Writing - original j.advnut.2024.100335.
+[11] Graybeal AJ, Brandner CF, Tinsley GM. Evaluation of automated anthropo-
+draft preparation, validation; JB: Writing - original draft prepara-
+metrics produced by smartphone-based machine learning: a comparison
+tion, validation; SBH: Writing-reviewing and editing; JAS: Writing with traditional anthropometric assessments. Br J Nutr 2023:1–11. https://
+- reviewing and editing; CMP: Conceptualization, supervision, doi.org/10.1017/S0007114523000090.
+[12] Size Stream LLC. MeThreeSixty®. 2023. https://www.methreesixty.com/.
+funding, reviewing and editing.
+[Accessed 3 October 2024].
+[13] U.S. Department of Health & Human Services (HHS). HIPAA & Health Apps
+Grants and funding [Internet]. Washington (DC): HHS; 2022 [cited 2025 Dec 11]. Available from:
+https://www.hhs.gov/hipaa/for-professionals/special-topics/health-apps/
+index.html.
+TSP is fully supported by the Coordination for the Improvement [14] Briganti G. Artificial intelligence: an introduction for clinicians. Rev Mal
+of Higher Education Personnel (CAPES) via Institutional Interna- Respir 2023. https://doi.org/10.1016/j.rmr.2023.02.005.
+tionalization Program (no. 88887.716038/2022-00). CMP is [15] Haug CJ, Drazen JM. Artificial intelligence and machine learning in clinical
+medicine. N Engl J Med 2023;388:1201–8. https://doi.org/10.1056/NEJMRA
+partially funded through the Canada's Research Chair Program.
+2302038. 2023.
+[16] Sheikh H, Prins C, Schrijvers E. Artif Intell: Def Backgr 2023:15–41. https://
+Conflict of interest statement doi.org/10.1007/978-3-031-21448-6_2.
+[17] Sarker IH. Machine learning: algorithms, real-world applications and
+research directions. SN Comput Sci 2021;2:1–21. https://doi.org/10.1007/
+CMP has received honoraria and/or paid consultancy from S42979-021-00592-X/FIGURES/11.
+Abbott Nutrition, Nutricia, Nestle� Health Science, and Novo Nor- [18] Janiesch C, Zschech P, Heinrich K. Machine learning and deep learning.
+Electron Mark 2021;31:685–95. https://doi.org/10.1007/S12525-021-00475-
+disk, and an investigator-initiated grant funding from Almased.
+2/TABLES/2.
+SBH has received honoria/paid consultancy from Medifast Corpo- [19] Bennett JP, Liu YE, Quon BK, Kelly NN, Wong MC, Kennedy SF, et al.
+ration, Abbott Nutrition, Tanita Corporation, Novo Nordisk, Ver- Assessment of clinical measures of total and regional body composition from
+sanis, and Amgen. The remaining authors have no conflicts of
+a commercial 3-dimensional optical body scanner. Clin Nutr 2022;41:211–8.
+https://doi.org/10.1016/J.CLNU.2021.11.031.
+interest to declare. [20] Harty PS, Sieglinger B, Heymsfield SB, Shepherd JA, Bruner D, Stratton MT,
+This was an author-initiated endeavor, independent of Size et al. Novel body fat estimation using machine learning and 3-dimensional
+Stream, the owner of the MeThreeSixty app. However, to ensure optical imaging. Eur J Clin Nutr 2020;74:842–5. https://doi.org/10.1038/
+S41430-020-0603-X.
+the accuracy of our statements, we submitted a draft of this pub- [21] Smith B, McCarthy C, Dechenaud ME, Wong MC, Shepherd J, Heymsfield SB.
+lication to Size Stream for review prior to submission to verify Anthropometric evaluation of a 3D scanning mobile application. Obesity
+factual accuracy. No content was directed or influenced by the 2022;30:1181–8. https://doi.org/10.1002/OBY.23434.
+[22] Heymsfield SB, Bourgeois B, Ng BK, Sommer MJ, Li X, Shepherd JA. Digital
+company.
+anthropometry: a critical review. Eur J Clin Nutr 2018;72:680–7. https://
+doi.org/10.1038/S41430-018-0145-7.
+Acknowledgment [23] Tinsley GM, Moore ML, Dellinger JR, Adamson BT, Benavides ML. Digital
+anthropometry via three-dimensional optical scanning: evaluation of four
+commercially available systems. Eur J Clin Nutr 2020;74:1054–64. https://
+The authors have no acknowledgment to declare. doi.org/10.1038/S41430-019-0526-6.
+8
+
+--- PAGE 9 ---
+T.S. Poltronieri, B.R. da Silva, J. Bennett et al. Clinical Nutrition ESPEN 73 (2026) 103105
+[24] Sobhiyeh S, Dunkel A, Dechenaud M, Mehrnezhad A, Kennedy S, Shepherd J, [33] Barnhart HX, Kosinski AS, Haber MJ. Assessing individual agreement. J Biopharm
+et al. Digital anthropometric volumes: toward the development and valida- Stat 2007;17:697–719. https://doi.org/10.1080/10543400701329489.
+tion of a universal software. Med Phys 2021;48:3654–64. https://doi.org/ [34] Darbandi M, Pasdar Y, Moradi S, Mohamed HJJ, Hamzeh B, Salimi Y.
+10.1002/MP.14829. Discriminatory capacity of anthropometric indices for cardiovascular disease
+[25] Smith-Ryan AE, Mock MG, Ryan ED, Gerstner GR, Trexler ET, Hirsch KR. in adults: a systematic review and meta-analysis. Prev Chronic Dis 2020;17:
+Validity and reliability of a 4-compartment body composition model using E131. https://doi.org/10.5888/pcd17.200112.
+dual energy x-ray absorptiometry-derived body volume. Clin Nutr 2017;36: [35] Bennett JP, Liu YE, Quon BK, Kelly NN, Leong LT, Wong MC, et al. Three-
+825–30. https://doi.org/10.1016/J.CLNU.2016.05.006. dimensional optical body shape and features improve prediction of meta-
+[26] Bennett JP, Lim S. The critical role of body composition assessment in advancing bolic disease risk in a diverse sample of adults. Obesity 2022;30:1589.
+research and clinical health risk assessment across the lifespan. J Obes Metab https://doi.org/10.1002/oby.23470. 198.
+Syndr 2025;30(34):120–37. https://doi.org/10.7570/jomes25010. [36] Bennett JP, Wong MC, Liu YE, Quon BK, Kelly NN, Garber AK, et al. Trunk-to-
+[27] Thomas DM, Crofford I, Scudder J, Oletti B, Deb A, Heymsfield SB. Updates on leg volume and appendicular lean mass from a commercial 3-dimensional
+methods for body composition analysis: implications for clinical practice. optical body scanner for disease risk identification. Clin Nutr 2024;43:
+Curr Obes Rep 2025;14:8. https://doi.org/10.1007/s13679-024-00593-w. 2430–7. https://doi.org/10.1016/j.clnu.2024.09.028.
+[28] Prado CM, Gonzalez MC, Norman K, Barazzoni R, Cederholm T, Compher C, et al. [37] Graybeal AJ, Brandner CF, Compton AT, Swafford SH, Aultman RS, Vallecillo-
+Methodological standards for body composition-an expert-endorsed guide for Bustos A, et al. Differences in metabolic syndrome severity and prevalence
+research and clinical applications: levels, models, and terminology. Am J Clin across nine waist circumference measurements collected from smartphone
+Nutr 2025;122:384–91. https://doi.org/10.1016/j.ajcnut.2025.05.022. digital anthropometrics. Clin Nutr ESPEN 2024;64:390–9. https://doi.org/
+[29] Marazzato F, McCarthy C, Field RH, Nguyen H, Nguyen T, Shepherd JA, et al. 10.1016/j.clnesp.2024.10.158.
+Advances in digital anthropometric body composition assessment: neural [38] Blahnik V, Schindelbeck O. Smartphone imaging technology and its appli-
+network algorithm prediction of appendicular lean mass. Eur J Clin Nutr cations. Adv Opt Technol 2021;10:145–232. https://doi.org/10.1515/aot-
+2024;78:452–4. 2021-0023.
+[30] Verweij LM, Terwee CB, Proper KI, Hulshof CT, Mechelen W Van. Measure- [39] Baevski A, Hsu WN, Xu Q, Babu A, Gu J, Auli M. data2vec: a general frame-
+ment error of waist circumference: gaps in knowledge. Public Health Nutr work for self-supervised learning in speech, vision and language. Proc Mach
+2013;16:281–8. https://doi.org/10.1017/S1368980012002741. Learn Res 2022;162:1298–312.
+[31] Koceva A, Herman R, Janez A, Rakusa M, Jensterle M. Sex- and gender-related [40] Li J, Chen X, Gaur Y, He Y, Huang Y, Kanda N, et al. Recent advances in end-to-
+differences in obesity: from pathophysiological mechanisms to clinical im- end automatic speech recognition. APSIPA Trans Signal Inf Process 2022;11:
+plications. Int J Mol Sci 2024;25:7342. https://doi.org/10.3390/ijms 8. https://doi.org/10.1561/116.00000050.
+25137342. [41] Jaeschke L, Steinbrecher A, Pischon T. Measurement of waist and hip
+[32] Lim U, Monroe KR, Buchthal S, Fan B, Cheng I, Kristal BS, et al. Propensity for circumference with a body surface scanner: feasibility, validity, reliability,
+intra-abdominal and hepatic adiposity varies among ethnic groups. Gastro- and correlations with markers of the metabolic syndrome. PLoS One
+enterology 2019;156:966–75. https://doi.org/10.1053/j.gastro.2018.11.021. 2015;10:e0119430. https://doi.org/10.1371/journal.pone.0119430.
+9
